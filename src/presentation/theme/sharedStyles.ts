@@ -1,6 +1,8 @@
 import { StyleSheet } from "react-native";
 import { Spacing } from "./spacing";
 
+export const MIN_TOUCH_TARGET_SIZE = 44;
+
 export const sharedStyles = StyleSheet.create({
   container: {
     flex: 1,
@@ -25,11 +27,10 @@ export const sharedStyles = StyleSheet.create({
     gap: Spacing.small,
   },
   createButton: {
-    marginBottom: Spacing.medium,
-    borderRadius: 40,
+    borderRadius: 4,
     paddingVertical: 22,
     paddingHorizontal: 40,
-    minWidth: 260,
+    minWidth: 160,
     alignSelf: "center",
     flexDirection: "row",
     justifyContent: "center",
@@ -39,6 +40,15 @@ export const sharedStyles = StyleSheet.create({
     shadowOpacity: 0.2,
     shadowRadius: 8,
     elevation: 4,
+  },
+  secondaryButton: {
+    borderRadius: 4,
+    paddingVertical: 12,
+    paddingHorizontal: 24,
+    borderWidth: 1.5,
+    alignItems: "center",
+    flexDirection: "row",
+    justifyContent: "center",
   },
   list: {
     paddingTop: Spacing.medium,
@@ -57,23 +67,43 @@ export const sharedStyles = StyleSheet.create({
     paddingHorizontal: Spacing.large,
     borderBottomWidth: 1,
   },
+  /** Coluna do texto à esquerda de switches: ocupa espaço livre e permite quebra de linha. */
+  preferenceLabelColumn: {
+    flex: 1,
+    marginRight: 14,
+    minWidth: 0,
+  },
   titleContainer: {
-    paddingVertical: Spacing.large,
-    borderBottomWidth: 1,
+    paddingVertical: 0,
   },
   input: {
     borderWidth: 2,
-    borderRadius: 24, // Arredondado, mas não exagerado
+    borderRadius: 4,
     paddingVertical: 18,
-    paddingHorizontal: 24,
+    paddingHorizontal: 5,
     marginBottom: Spacing.large,
     fontSize: 20,
-    backgroundColor: "#FFF", // Fundo claro
-    borderColor: "#1A237E", // Borda azul escuro (alto contraste)
+    backgroundColor: "#FFF",
+    borderColor: "#1A237E",
   },
   buttonLink: {
     marginTop: 15,
     paddingVertical: 15,
   },
-  // Adicionar outros estilos reutilizáveis aqui
+  touchTargetMin: {
+    minWidth: MIN_TOUCH_TARGET_SIZE,
+    minHeight: MIN_TOUCH_TARGET_SIZE,
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: "rgba(0,0,0,0.5)",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  modalCard: {
+    padding: Spacing.large,
+    borderRadius: 4,
+    alignItems: "center",
+    width: "90%",
+  },
 });

@@ -1,8 +1,10 @@
-import { usePreferences } from "@/presentation/contexts/PreferencesContext";
+import { useTheme } from "@/presentation/hooks/useTheme";
 import { Text, TextProps } from "react-native";
 
-import { Colors } from "@/presentation/theme/colors";
-import { Typography } from "@/presentation/theme/typography";
+import {
+  getUiFontFamily,
+  Typography,
+} from "@/presentation/theme/typography";
 
 type AccessibleTextProps = TextProps & {
   type?: keyof typeof Typography;
@@ -18,18 +20,16 @@ export function AccessibleText({
   accessibilityLabel?: string;
   accessibilityRole?: string;
 }) {
-  const { preferences } = usePreferences();
-  const colorScheme = preferences.theme ?? "light";
-  const themeColors = preferences.isHighContrast
-    ? Colors.highContrast
-    : Colors[colorScheme as "light" | "dark"];
+  const { themeColors, preferences } = useTheme();
 
+  const fontFamily = getUiFontFamily();
   const textStyle = {
     color: themeColors.text,
     fontSize: Typography[type].fontSize * preferences.fontSizeMultiplier,
-    fontWeight: (Typography[type] as any).fontWeight
-      ? ((Typography[type] as any).fontWeight as "bold" | "normal" | undefined)
-      : undefined,
+    lineHeight: (Typography[type].lineHeight ?? Typography[type].fontSize * 1.5)
+      * preferences.fontSizeMultiplier,
+    fontWeight: (Typography[type] as { fontWeight?: "bold" | "600" }).fontWeight,
+    ...(fontFamily ? { fontFamily } : {}),
   };
 
   return (
